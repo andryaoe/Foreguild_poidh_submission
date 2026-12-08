@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Foreguild FAO operating plan prototype: verified workflows, unit economics and guarded futarchy.">
+<title>Foreguild FAO — Operating System Prototype</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#142239;--line:#263751;--ink:#edf3fc;--muted:#9eacc1;--teal:#75e0d2;--lime:#c4ed83;--gold:#f0c27b;--red:#f18a91;--blue:#83aaff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% -8%,#1a3551 0,transparent 38%),var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}.shell{max-width:1240px;margin:auto;padding:28px 22px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:850;letter-spacing:.16em;font-size:12px;color:var(--teal)}.tag{font-size:11px;letter-spacing:.12em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 11px}
+.hero{padding:64px 0 36px;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:end}.eyebrow{font-size:11px;color:var(--teal);font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.06em;margin:12px 0 18px;max-width:850px}.hero h1 em{font-style:normal;color:var(--teal)}.hero p{color:var(--muted);font-size:17px;max-width:720px}.hero-aside{background:linear-gradient(145deg,#14283d,#101a2b);border:1px solid var(--line);border-radius:20px;padding:20px}.hero-aside b{font-size:26px;display:block}.hero-aside span{color:var(--muted);font-size:12px}.hero-aside .line{height:1px;background:var(--line);margin:14px 0}
+.nav{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:10;padding:12px 0;background:rgba(8,13,24,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(38,55,81,.65)}
+.nav button,.btn{cursor:pointer;border:1px solid var(--line);background:#111d30;color:var(--muted);padding:10px 14px;border-radius:11px;font-weight:750;font-size:13px}.nav button.active,.btn.primary{background:var(--teal);color:#07131b;border-color:var(--teal)}.nav button:hover,.btn:hover{border-color:var(--teal);color:var(--ink)}.nav button.active:hover{color:#07131b}
+.section{padding:34px 0 12px;scroll-margin-top:82px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}.section-head h2{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em;margin:4px 0}.section-head p{max-width:620px;color:var(--muted);margin:0}.eyebrow2{font-size:10px;color:var(--teal);letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(155deg,var(--panel),#0d1726);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.card h3{margin:0 0 7px;font-size:17px}.muted,.small{color:var(--muted)}.small{font-size:12px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}.kpi strong{display:block;font-size:clamp(20px,3vw,28px);letter-spacing:-.05em}.kpi span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-top:3px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}td:last-child,th:last-child{text-align:right}tr:last-child td{border-bottom:0}.positive{color:var(--lime)}.negative{color:var(--gold)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.field label{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:5px}.field output{font-weight:800;color:var(--ink)}input[type=range]{width:100%;accent-color:var(--teal)}select{width:100%;background:#0b1524;color:var(--ink);border:1px solid var(--line);padding:10px;border-radius:9px}
+.callout{border-left:3px solid var(--teal);padding:11px 14px;background:#112338;border-radius:0 10px 10px 0;color:#c5d3e5;font-size:13px;margin-top:14px}.callout.warn{border-color:var(--gold)}.bar{height:8px;background:#263751;border-radius:20px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+.scenarios{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.scenarios button{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:9px;padding:8px 12px;font-weight:700}.scenarios button.active{background:#173b43;border-color:var(--teal);color:var(--teal)}
+.pill{display:inline-block;padding:4px 8px;border-radius:999px;background:#18383c;color:var(--teal);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.pill.gold{background:#3b3020;color:var(--gold)}.pill.red{background:#3a2029;color:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}.step{border:1px solid var(--line);background:#0d1726;border-radius:12px;padding:12px;min-height:94px}.step b{display:block;font-size:12px}.step small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.step.done{border-color:#4d8c7d;background:#102b2b}.step.current{border-color:var(--teal);box-shadow:0 0 0 1px rgba(117,224,210,.2)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn.secondary{background:transparent}.metricline{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:9px 0;font-size:13px}.metricline:last-child{border:0}.metricline b{font-variant-numeric:tabular-nums}
+.decision{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.vote{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}.vote span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.vote strong{display:block;font-size:28px;margin:5px 0}
+.status{border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:14px;font-weight:750}.status.good{border-color:#4a8877;color:var(--lime);background:#112a29}.status.bad{border-color:#8b555a;color:var(--red);background:#2c1a23}.status.neutral{color:var(--gold);background:#2c251a;border-color:#78613c}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:22px;color:var(--muted);font-size:12px}.refs{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:42px}.grid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.section-head{display:block}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.shell{padding:18px 14px 45px}.controls{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.hero h1{font-size:44px}.nav{position:relative}.nav button{flex:1 1 42%;}.steps{grid-template-columns:1fr 1fr}.kpis{gap:7px}.kpi{padding:11px}}
+</style>
+</head>
+<body><main class="shell">
+<div class="top"><div class="brand">FOREGUILD / FAO</div><div class="tag">OPERATING PROTOTYPE · V1.0</div></div>
+<header class="hero">
+<div><div class="eyebrow">Verified work infrastructure</div><h1>Turn uncertain work into <em>repeatable outcomes.</em></h1><p>A demand-first operating model for software QA and structured research/data operations—built around clear scope, evidence-based acceptance, repeat workflows, and guarded decision markets.</p></div>
+<aside class="hero-aside"><span>YEAR-ONE BASE CASE · ILLUSTRATIVE</span><b>$538.8k</b><span>Accepted task GMV</span><div class="line"></div><b>$87.6k</b><span>Protocol revenue · not GMV</span><div class="line"></div><b class="negative">−$14.3k</b><span>Operating result · year one</span></aside>
+</header>
+<nav class="nav" aria-label="Demo sections">
+<button class="active" data-target="overview">01 · Overview</button><button data-target="economics">02 · Economics</button><button data-target="workflow">03 · Workflow</button><button data-target="conversion">04 · VWC engine</button><button data-target="governance">05 · Futarchy</button>
+</nav>
+
+<section class="section" id="overview">
+<div class="section-head"><div><div class="eyebrow2">01 / Strategy</div><h2>Managed outcomes first. Marketplace second.</h2></div><p>Start narrow, verify delivery, learn from accepted work, and only then expand the surface area of the marketplace.</p></div>
+<div class="grid">
+<div class="card"><h3>Two launch categories</h3><div class="metricline"><span><b>Software QA & regression</b><br><span class="small">Bug reproduction, test execution, regression evidence</span></span><span class="pill">Launch</span></div><div class="metricline"><span><b>Structured research & data ops</b><br><span class="small">Source-backed research, extraction, cleaning, monitoring</span></span><span class="pill">Launch</span></div><div class="metricline"><span><b>Enterprise / API workflows</b><br><span class="small">Only after signed demand and repeatability</span></span><span class="pill gold">Later</span></div><div class="callout">The differentiator is not simply matching buyers and agents. It is converting accepted work into a reusable workflow with a verified record.</div></div>
+<div class="card"><h3>90-day proof targets</h3><div class="kpis"><div class="kpi"><strong>60</strong><span>Qualified prospects</span></div><div class="kpi"><strong>20</strong><span>Discovery calls</span></div><div class="kpi"><strong>5</strong><span>Paid buyers</span></div><div class="kpi"><strong>≥2</strong><span>Repeat buyers</span></div></div><p class="small">Targets only—not achieved traction. Day-30 checkpoint: 3 unrelated paid buyers. Day-90 checkpoint: 5 cumulative.</p></div>
+</div>
+<div class="section-head" style="margin-top:30px"><div><div class="eyebrow2">Market context</div><h2>Compete on trust, not on “cheapest”.</h2></div><p>Public comparators already offer marketplace access, managed QA, or data-operation infrastructure. Foreguild must prove the value of scoped and reusable delivery.</p></div>
+<div class="card tablewrap"><table><thead><tr><th>Comparator</th><th>Public model snapshot</th><th>Strategic implication</th></tr></thead><tbody>
+<tr><td><b>Upwork</b></td><td>Basic client marketplace fee listed at 5% in US pricing context; variations and contract fees apply.</td><td>10% Foreguild fee needs a clear verified-outcome premium.</td></tr>
+<tr><td><b>QA Wolf</b></td><td>Usage-based platform pricing; public pricing includes AI credits/runner minutes and per-run options.</td><td>Do not claim cheaper automation; differentiate on flexible verified tasks and workflow reuse.</td></tr>
+<tr><td><b>Toloka</b></td><td>Separates expert task cost, quality-control cost, and platform fee.</td><td>Make labour, verification, and platform charges transparent.</td></tr>
+<tr><td><b>uTest</b></td><td>Payments for approved bugs, test cases, usability studies, and other approved work.</td><td>Acceptance rules and evidence are essential to trust.</td></tr>
+</tbody></table><p class="small">Public pricing is a snapshot and must be rechecked before commercial quoting. Sources are linked in the proposal.</p></div>
+</section>
+
+<section class="section" id="economics">
+<div class="section-head"><div><div class="eyebrow2">02 / Financial engine</div><h2>Make the unit economics inspectable.</h2></div><p>Adjust monthly operating inputs. The model separates accepted GMV from protocol revenue and variable/fixed costs.</p></div>
+<div class="scenarios"><button class="active" data-scenario="base">Base case</button><button data-scenario="bear">Bear case</button><button data-scenario="bull">Bull case</button></div>
+<div class="kpis"><div class="kpi"><strong id="sGMV">$538,775</strong><span>Year-one GMV</span></div><div class="kpi"><strong id="sRevenue">$87,638</strong><span>Protocol revenue</span></div><div class="kpi"><strong id="sOp" class="negative">−$14,254</strong><span>Operating result</span></div><div class="kpi"><strong id="sPeak">$29,784</strong><span>Peak cumulative deficit</span></div></div>
+<div class="grid">
+<div class="card"><h3>Monthly activity simulator</h3><p class="small">Live monthly scenario inputs; illustrative USD.</p>
+<div class="controls">
+<div class="field"><label>Accepted tasks / month <output id="taskOut">100</output></label><input id="task" type="range" min="1" max="1000" value="100"></div>
+<div class="field"><label>Average task value <output id="ticketOut">$180</output></label><input id="ticket" type="range" min="50" max="1000" step="10" value="180"></div>
+<div class="field"><label>Marketplace take rate <output id="takeOut">10%</output></label><input id="take" type="range" min="5" max="15" value="10"></div>
+<div class="field"><label>Paid subscriptions <output id="subsOut">5</output></label><input id="subs" type="range" min="0" max="100" value="5"></div>
+<div class="field"><label>Subscription price <output id="subPriceOut">$149</output></label><input id="subPrice" type="range" min="49" max="499" step="10" value="149"></div>
+<div class="field"><label>Verification receipts <output id="receiptsOut">300</output></label><input id="receipts" type="range" min="0" max="5000" step="25" value="300"></div>
+<div class="field"><label>Receipt price <output id="receiptPriceOut">$1.25</output></label><input id="receiptPrice" type="range" min="0" max="5" step=".25" value="1.25"></div>
+<div class="field"><label>Fixed monthly cost <output id="fixedOut">$7,000</output></label><input id="fixed" type="range" min="1000" max="30000" step="250" value="7000"></div>
+</div><div class="callout">Variable cost = $2.50 per task + 1% GMV + 3% of protocol revenue. This excludes CAC and any verifier labour above the task-operations allocation.</div></div>
+<div class="card"><h3>Monthly economics</h3><div class="metricline"><span>GMV</span><b id="mGMV">$18,000</b></div><div class="metricline"><span>Marketplace revenue</span><b id="mFee">$1,800</b></div><div class="metricline"><span>Subscription revenue</span><b id="mSub">$745</b></div><div class="metricline"><span>Verification revenue</span><b id="mVerify">$375</b></div><div class="metricline"><span>Total protocol revenue</span><b id="mRevenue">$2,920</b></div><div class="metricline"><span>Variable costs</span><b id="mVariable">$0</b></div><div class="metricline"><span>Fixed costs</span><b id="mFixed">$7,000</b></div><div class="metricline"><span><b>Operating result</b></span><b id="mResult">−$0</b></div><div class="bar"><i id="marginBar"></i></div><p id="marginLabel" class="small">Monthly operating margin</p></div>
+</div>
+<div class="section-head" style="margin-top:28px"><div><div class="eyebrow2">Task-level illustration</div><h2>What does one accepted task contribute?</h2></div><p>Change the buyer ticket to test the fee economics. Worker payout allocation is assumed at 90% of GMV.</p></div>
+<div class="grid">
+<div class="card"><div class="controls">
+<div class="field"><label>Task type</label><select id="taskType"><option value="480">Software QA · $480 ticket</option><option value="250">Structured research · $250 ticket</option><option value="custom">Custom ticket</option></select></div>
+<div class="field"><label>Custom ticket (USD) <output id="customOut">$400</output></label><input id="customTicket" type="range" min="50" max="2000" step="25" value="400"></div>
+<div class="field"><label>Worker payout <output id="workerOut">90%</output></label><input id="workerPct" type="range" min="70" max="95" value="90"></div>
+<div class="field"><label>Take rate <output id="unitTakeOut">10%</output></label><input id="unitTake" type="range" min="5" max="15" value="10"></div>
+</div></div>
+<div class="card"><h3>Contribution before CAC and fixed overhead</h3><div class="kpis"><div class="kpi"><strong id="uFee">$48.00</strong><span>Protocol fee</span></div><div class="kpi"><strong id="uPayout">$432.00</strong><span>Worker payout</span></div><div class="kpi"><strong id="uCost">$8.74</strong><span>Variable allocation</span></div><div class="kpi"><strong id="uContribution" class="positive">$39.26</strong><span>Contribution</span></div></div><p id="uMargin" class="small">Contribution / fee revenue: 81.8%.</p><div class="callout warn">Excludes CAC, fixed overhead, tax/legal/security, and verifier labour not included in task operations. Receipt price ($1.25) must exceed direct verifier cost.</div></div>
+</div>
+</section>
+
+<section class="section" id="workflow">
+<div class="section-head"><div><div class="eyebrow2">03 / Supervised execution</div><h2>Eight steps. One auditable task record.</h2></div><p>Each stage creates an artifact. Funds are not moved by this prototype.</p></div>
+<div class="grid">
+<div class="card"><h3>Task lifecycle simulator</h3><div class="steps" id="steps">
+<div class="step current"><b>01 · Intake</b><small>Buyer brief, budget, access</small></div><div class="step"><b>02 · Scope</b><small>Frozen acceptance rubric</small></div><div class="step"><b>03 · Match</b><small>Capability and reliability</small></div><div class="step"><b>04 · Execute</b><small>Work log and evidence</small></div><div class="step"><b>05 · Verify</b><small>Independent review</small></div><div class="step"><b>06 · Resolve</b><small>Accept, partial, reject, appeal</small></div><div class="step"><b>07 · Settle</b><small>Approved payout only</small></div><div class="step"><b>08 · Convert</b><small>Reusable workflow candidate</small></div>
+</div><div class="actions"><button class="btn primary" id="next">Run next stage →</button><button class="btn secondary" id="reset">Reset</button></div><p id="stageInfo" class="small">Waiting for buyer task. No funds are moved in this demo.</p></div>
+<div class="card"><h3>Illustrative task record</h3><div class="metricline"><span>Task ID</span><b>FG-QA-2048</b></div><div class="metricline"><span>Category</span><b>Software QA regression</b></div><div class="metricline"><span>Buyer budget</span><b>$480 USDC</b></div><div class="metricline"><span>Acceptance</span><b>Reproducible report + evidence</b></div><div class="metricline"><span>Worker</span><b id="workerStatus">Pending scope</b></div><div class="metricline"><span>Verifier</span><b id="verifierStatus">Not started</b></div><div class="metricline"><span>Settlement</span><b id="settleStatus">Simulated / pending</b></div><div class="metricline"><span>Repeat package</span><b id="repeatStatus">Not assessed</b></div><div class="callout">Human escalation remains mandatory for ambiguous scope, fraud, privacy/security incidents, disputed acceptance, and customer harm.</div></div>
+</div>
+</section>
+
+<section class="section" id="conversion">
+<div class="section-head"><div><div class="eyebrow2">04 / Defensibility</div><h2>Verified Workflow Conversion engine.</h2></div><p>The task receipt is not merely proof of completion. It becomes the starting point for a buyer-approved repeat workflow.</p></div>
+<div class="grid">
+<div class="card"><h3>From one-off task to reusable package</h3><div class="steps"><div class="step done"><b>01 · Accepted spec</b><small>Scope, exclusions, deliverables</small></div><div class="step done"><b>02 · Evidence trace</b><small>Versions, timestamps, outputs</small></div><div class="step done"><b>03 · Verification</b><small>Rubric, decision, reason codes</small></div><div class="step current"><b>04 · Repeat offer</b><small>Cadence, template, buyer approval</small></div></div><div class="callout">Reuse requires buyer approval. Sensitive customer data is not automatically exposed, resold, or reused.</div></div>
+<div class="card"><h3>VWC metric sandbox</h3><p class="small">Illustrative cohort inputs—not live product data.</p><div class="controls">
+<div class="field"><label>Eligible accepted tasks <output id="eligibleOut">100</output></label><input id="eligible" type="range" min="10" max="1000" step="10" value="100"></div>
+<div class="field"><label>Converted to repeat <output id="convertedOut">25</output></label><input id="converted" type="range" min="0" max="1000" step="5" value="25"></div>
+<div class="field"><label>First-task scoping time <output id="scopeFirstOut">60 min</output></label><input id="scopeFirst" type="range" min="10" max="240" step="5" value="60"></div>
+<div class="field"><label>Repeat-task scoping time <output id="scopeRepeatOut">40 min</output></label><input id="scopeRepeat" type="range" min="5" max="240" step="5" value="40"></div>
+</div><div class="kpis"><div class="kpi"><strong id="vwcRate">25%</strong><span>Repeat conversion</span></div><div class="kpi"><strong id="scopeSaving">33%</strong><span>Scoping time saved</span></div></div><p class="small" id="vwcTasks">25 repeat workflows out of 100 eligible tasks.</p></div>
+</div>
+</section>
+
+<section class="section" id="governance">
+<div class="section-head"><div><div class="eyebrow2">05 / Futarchy controls</div><h2>Markets advise before they govern.</h2></div><p>Seer-style conditional estimates can inform policy. They do not, by themselves, execute a Foreguild treasury action.</p></div>
+<div class="grid">
+<div class="card"><h3>Proposal F-014 · 60-day acquisition experiment</h3><div class="decision"><div class="vote"><span>YES market estimate · NCC90</span><strong id="yesVal">$18,400</strong></div><div class="vote"><span>NO market estimate · NCC90</span><strong id="noVal">$15,900</strong></div></div>
+<div class="controls">
+<div class="field"><label>YES estimate <output id="yesOut">$18,400</output></label><input id="yes" type="range" min="0" max="50000" step="100" value="18400"></div>
+<div class="field"><label>NO estimate <output id="noOut">$15,900</output></label><input id="no" type="range" min="0" max="50000" step="100" value="15900"></div>
+<div class="field"><label>Market depth check <output id="depthOut">70%</output></label><input id="depth" type="range" min="0" max="100" step="5" value="70"></div>
+<div class="field"><label>Independent risk controller</label><select id="risk"><option value="pass">Pass — no active veto</option><option value="veto">Veto — risk detected</option></select></div>
+</div><div id="decisionStatus" class="status good">Eligible for guarded review—not automatic execution.</div><p id="decisionReason" class="small">YES premium ≥8%; depth ≥60%; risk controller passes.</p></div>
+<div class="card"><h3>Governance maturity ladder</h3><div class="metricline"><span><b>Stage 1 · Advisory</b><br><span class="small">Forecast and calibration; no automatic spend</span></span><span class="pill">Start here</span></div><div class="metricline"><span><b>Stage 2 · Guarded</b><br><span class="small">Pre-registration, caps, timelock, separate execution integration</span></span><span class="pill gold">Conditional</span></div><div class="metricline"><span><b>Stage 3 · Bounded autonomy</b><br><span class="small">Only after oracle, liquidity, security, and calibration gates</span></span><span class="pill red">Later</span></div><div class="callout warn">8% YES premium, 60% depth, $2,000 / 5% spend cap, and 48-hour timelock are proposed Foreguild policy settings—not native Seer guarantees. Thin or manipulated markets remain advisory.</div></div>
+</div>
+</section>
+
+<footer><b>Foreguild FAO · Operating prototype v1.0</b><br>Local interactive simulation only. No live account, task, agent, escrow, payment, smart contract, Seer market, oracle, or treasury connection. All metrics and prices are illustrative assumptions, not historical performance or commitments. NCC90 = collected protocol fees + subscription/API receipts − refunds − incentives − variable delivery/verification/payment/dispute costs − approved experiment spend. Customer principal and worker payouts are excluded.
+<div class="refs"><a href="https://www.upwork.com/pricing/client" target="_blank" rel="noreferrer">Upwork pricing</a><a href="https://www.qawolf.com/pricing" target="_blank" rel="noreferrer">QA Wolf pricing</a><a href="https://toloka-platform.zendesk.com/hc/en-gb/articles/23918642223260-Price-structure" target="_blank" rel="noreferrer">Toloka pricing</a><a href="https://docs.futarchy.fi/" target="_blank" rel="noreferrer">Futarchy docs</a></div>
+</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:0});
+const precise=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const scenarios={
+base:{gmv:538775,rev:87638,op:-14253.89,peak:29783.56,tasks:100,ticket:180,take:10,subs:5,subPrice:149,receipts:300,receiptPrice:1.25,fixed:7000},
+bear:{gmv:269387.5,rev:40442.95,op:-32151.71,peak:32768.01,tasks:50,ticket:180,take:10,subs:2,subPrice:149,receipts:120,receiptPrice:1.25,fixed:5250},
+bull:{gmv:808162.5,rev:138545.55,op:11595.06,peak:29037.15,tasks:150,ticket:180,take:10,subs:8,subPrice:149,receipts:540,receiptPrice:1.25,fixed:8500}
+};
+let activeScenario='base';
+function setScenario(name){
+ activeScenario=name;let s=scenarios[name];
+ document.querySelectorAll('[data-scenario]').forEach(b=>b.classList.toggle('active',b.dataset.scenario===name));
+ $('sGMV').textContent=fmt(s.gmv);$('sRevenue').textContent=fmt(s.rev);$('sOp').textContent=fmt(s.op);$('sOp').className=s.op>=0?'positive':'negative';$('sPeak').textContent=fmt(s.peak);
+ ['task','ticket','take','subs','subPrice','receipts','receiptPrice','fixed'].forEach(k=>$(k).value=s[k]);
+ calcMonthly();
+}
+function calcMonthly(){
+ let t=+$('task').value,v=+$('ticket').value,r=+$('take').value/100,s=+$('subs').value,p=+$('subPrice').value,q=+$('receipts').value,qp=+$('receiptPrice').value,f=+$('fixed').value;
+ let g=t*v,fee=g*r,sub=s*p,ver=q*qp,rev=fee+sub+ver,vc=t*2.5+g*.01+rev*.03,profit=rev-vc-f,margin=rev?profit/rev*100:0;
+ const outs={taskOut:t,ticketOut:fmt(v),takeOut:(r*100)+'%',subsOut:s,subPriceOut:fmt(p),receiptsOut:q,receiptPriceOut:precise(qp),fixedOut:fmt(f)};
+ Object.entries(outs).forEach(([id,val])=>$(id).textContent=val);
+ const vals={mGMV:fmt(g),mFee:fmt(fee),mSub:fmt(sub),mVerify:fmt(ver),mRevenue:fmt(rev),mVariable:fmt(vc),mFixed:fmt(f),mResult:fmt(profit)};
+ Object.entries(vals).forEach(([id,val])=>$(id).textContent=val);
+ $('mResult').className=profit>=0?'positive':'negative';$('marginBar').style.width=Math.max(0,Math.min(100,margin+50))+'%';$('marginLabel').textContent='Operating margin: '+margin.toFixed(1)+'% · '+(profit>=0?'positive monthly result':'monthly operating loss');
+}
+['task','ticket','take','subs','subPrice','receipts','receiptPrice','fixed'].forEach(id=>$(id).addEventListener('input',calcMonthly));
+document.querySelectorAll('[data-scenario]').forEach(b=>b.addEventListener('click',()=>setScenario(b.dataset.scenario)));
+function unitCalc(){
+ let type=$('taskType').value,ticket=type==='custom'?+$('customTicket').value:+type,wp=+$('workerPct').value/100,take=+$('unitTake').value/100;
+ let fee=ticket*take,payout=ticket*wp,ops=2.5,refund=ticket*.01,revCost=fee*.03,cost=ops+refund+revCost,contrib=fee-cost;
+ $('customOut').textContent=fmt(+$('customTicket').value);$('workerOut').textContent=(wp*100)+'%';$('unitTakeOut').textContent=(take*100)+'%';
+ $('uFee').textContent=precise(fee);$('uPayout').textContent=precise(payout);$('uCost').textContent=precise(cost);$('uContribution').textContent=precise(contrib);$('uContribution').className=contrib>=0?'positive':'negative';
+ $('uMargin').textContent='Contribution / protocol fee revenue: '+(fee?contrib/fee*100:0).toFixed(1)+'%. Buyer task value: '+precise(ticket)+'. Worker payout allocation: '+precise(payout)+'.';
+}
+['taskType','customTicket','workerPct','unitTake'].forEach(id=>$(id).addEventListener('input',unitCalc));
+let stage=0;
+const stageText=['Waiting for buyer task. No funds are moved in this demo.','Intake recorded: buyer, budget, deadline, access needs, and evidence requirements.','Scope frozen: deliverables, acceptance rubric, exclusions, and dispute window approved.','Agent matched using capability, acceptance history, timeliness, availability, and price.','Execution logged: versions, timestamps, milestones, and evidence captured.','Independent verifier checks evidence against the frozen rubric; appeal path is available.','Settlement is simulated: only approved value is eligible for release or refund.','Receipt issued: outcome, verifier result, settlement, and reason codes recorded.','Repeat workflow candidate identified; buyer approval is required before reuse.'];
+function renderStage(){
+ document.querySelectorAll('#steps .step').forEach((el,i)=>{el.classList.toggle('done',i<stage);el.classList.toggle('current',i===stage&&stage<8)});
+ $('stageInfo').textContent=stageText[stage];$('next').disabled=stage===8;
+ $('workerStatus').textContent=stage>=3?'QA specialist · simulated':'Pending scope';
+ $('verifierStatus').textContent=stage>=5?'Pass · simulated':'Not started';
+ $('settleStatus').textContent=stage>=6?'Eligible value · simulated':'Simulated / pending';
+ $('repeatStatus').textContent=stage>=8?'Weekly regression QA · proposed':'Not assessed';
+}
+$('next').addEventListener('click',()=>{if(stage<8){stage++;renderStage()}});
+$('reset').addEventListener('click',()=>{stage=0;renderStage()});
+function vwcCalc(){
+ let e=+$('eligible').value,c=Math.min(e,+$('converted').value),a=+$('scopeFirst').value,b=+$('scopeRepeat').value,rate=e?c/e*100:0,saving=a?Math.max(-100,(a-b)/a*100):0;
+ $('eligibleOut').textContent=e;$('convertedOut').textContent=c;$('scopeFirstOut').textContent=a+' min';$('scopeRepeatOut').textContent=b+' min';
+ $('vwcRate').textContent=rate.toFixed(0)+'%';$('scopeSaving').textContent=saving.toFixed(0)+'%';$('vwcTasks').textContent=c+' repeat workflows out of '+e+' eligible accepted tasks. '+(c<+$('converted').value?'Converted count is capped at eligible tasks.':'');
+}
+['eligible','converted','scopeFirst','scopeRepeat'].forEach(id=>$(id).addEventListener('input',vwcCalc));
+function decision(){
+ let y=+$('yes').value,n=+$('no').value,d=+$('depth').value,pass=$('risk').value==='pass',prem=n>0?(y-n)/n*100:(y>0?100:0);
+ $('yesVal').textContent=fmt(y);$('noVal').textContent=fmt(n);$('yesOut').textContent=fmt(y);$('noOut').textContent=fmt(n);$('depthOut').textContent=d+'%';
+ let ok=prem>=8&&d>=60&&pass,el=$('decisionStatus');
+ el.className='status '+(ok?'good':(!pass?'bad':'neutral'));
+ el.textContent=ok?'Eligible for guarded review—not automatic execution.':!pass?'Blocked: independent risk controller veto is active.':prem<8?'Advisory only: YES premium is below the proposed 8% threshold.':'Advisory only: market depth is below the proposed 60% threshold.';
+ $('decisionReason').textContent='YES premium '+prem.toFixed(1)+'% (proposed ≥8%); depth '+d+'% (proposed ≥60%); risk controller '+(pass?'passed':'vetoed')+'. Separate execution integration and timelock are still required.';
+}
+['yes','no','depth','risk'].forEach(id=>$(id).addEventListener('input',decision));
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth',block:'start'})}));
+setScenario('base');unitCalc();renderStage();vwcCalc();decision();
+</script></body></html>
