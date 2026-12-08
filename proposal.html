@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Foreguild — Operating Plan</title>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<style>
+:root {
+  --bg:#0b1020;
+  --panel:#131b30;
+  --text:#263247;
+  --muted:#64748b;
+  --accent:#087f65;
+  --line:#e2e8f0;
+}
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  line-height:1.75;
+}
+
+header {
+  padding:18px 5%;
+  border-bottom:1px solid #27334d;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+header a {
+  color:#8be0c0;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.container {
+  max-width:900px;
+  margin:40px auto;
+  padding:0 18px;
+}
+
+.document {
+  background:#fff;
+  border-radius:14px;
+  padding:clamp(24px,6vw,65px);
+  box-shadow:0 20px 60px #0004;
+  overflow-wrap:anywhere;
+}
+
+.document h1 {
+  font-size:clamp(30px,5vw,42px);
+  line-height:1.2;
+  color:#101b30;
+  border-bottom:2px solid var(--line);
+  padding-bottom:20px;
+}
+
+.document h2 {
+  color:#123b39;
+  font-size:25px;
+  margin-top:42px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:8px;
+}
+
+.document h3 {
+  color:#1e4050;
+  margin-top:28px;
+}
+
+.document p, .document li {
+  color:#38465b;
+}
+
+.document a {
+  color:#087f65;
+  overflow-wrap:anywhere;
+}
+
+.document blockquote {
+  margin:22px 0;
+  padding:12px 20px;
+  background:#f0f8f5;
+  border-left:4px solid var(--accent);
+}
+
+.document table {
+  width:100%;
+  border-collapse:collapse;
+  display:block;
+  overflow-x:auto;
+  margin:24px 0;
+  font-size:14px;
+}
+
+.document th, .document td {
+  border:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  min-width:100px;
+}
+
+.document th {
+  background:#edf5f2;
+  color:#153c35;
+}
+
+.document tr:nth-child(even) {
+  background:#f8fafc;
+}
+
+.document code {
+  background:#eef2f7;
+  padding:2px 5px;
+  border-radius:4px;
+}
+
+.document pre {
+  background:#101b30;
+  color:#e2e8f0;
+  padding:18px;
+  border-radius:9px;
+  overflow-x:auto;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:22px;
+}
+
+.btn {
+  padding:10px 15px;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+  background:#17243b;
+  color:#fff;
+}
+
+.btn.primary {
+  background:#8be0c0;
+  color:#071710;
+}
+
+footer {
+  text-align:center;
+  color:#94a3b8;
+  padding:30px 15px;
+  font-size:13px;
+}
+
+@media(max-width:600px) {
+  .container { margin:20px auto; }
+  .document { border-radius:9px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <strong>FOREGUILD <span style="color:#8be0c0">/</span> OPERATING PLAN</strong>
+  <a href="./index.html">← Back to Submission</a>
+</header>
+
+<main class="container">
+  <div class="actions">
+    <a class="btn primary"
+       href="./foreguild_fao_operating_plan_final.pdf"
+       download>Download PDF ↓</a>
+
+    <a class="btn"
+       href="./foreguild_fao_operating_plan_final.md"
+       download>Download Markdown ↓</a>
+  </div>
+
+  <article class="document" id="content">
+    <p>Loading operating plan...</p>
+  </article>
+</main>
+
+<footer>
+  FOREGUILD — FAO OPERATING PLAN SUBMISSION
+</footer>
+
+<script>
+async function loadProposal() {
+  const target = document.getElementById("content");
+
+  try {
+    const response = await fetch(
+      "./foreguild_fao_operating_plan_final.md"
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not load proposal file.");
+    }
+
+    const markdown = await response.text();
+
+    marked.setOptions({
+      gfm: true,
+      breaks: false
+    });
+
+    target.innerHTML = marked.parse(markdown);
+  } catch (error) {
+    target.innerHTML =
+      "<h2>Unable to load proposal</h2>" +
+      "<p>Please check that the Markdown file exists " +
+      "in the repository root.</p>";
+  }
+}
+
+loadProposal();
+</script>
+</body>
+</html>
